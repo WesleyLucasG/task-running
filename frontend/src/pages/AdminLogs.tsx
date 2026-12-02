@@ -11,7 +11,9 @@ interface LogEntry {
   operacao: 'INSERT' | 'UPDATE' | 'DELETE';
   idRegistroAfetado: number;
   usuarioExecutorId: number | null;
+  emailExecutor: string | null;
   usuarioProprietarioId: number | null;
+  emailProprietario: string | null;
   dadosAnteriores: Record<string, unknown> | null;
   dadosNovos: Record<string, unknown> | null;
   dataHora: string;
@@ -107,11 +109,13 @@ function DetalhePanel({ entry }: { entry: LogEntry }) {
       </div>
 
       {/* Metadados */}
-      <div className="bg-navy-900/60 rounded-xl border border-navy-600 p-4 grid grid-cols-2 gap-4">
+      <div className="bg-navy-900/60 rounded-xl border border-navy-600 p-4 grid grid-cols-2 gap-4 gap-y-4">
         <MetaRow label="ID do registro" value={entry.idRegistroAfetado} />
         <MetaRow label="Operação" value={<OperacaoBadge op={entry.operacao} />} />
-        <MetaRow label="Usuário executor" value={entry.usuarioExecutorId ?? <span className="text-slate-500 italic">Sistema</span>} />
-        <MetaRow label="Usuário proprietário" value={entry.usuarioProprietarioId ?? <span className="text-slate-500 italic">—</span>} />
+        <MetaRow label="Executor (ID)" value={entry.usuarioExecutorId ?? <span className="text-slate-500 italic">Sistema</span>} />
+        <MetaRow label="Executor (email)" value={entry.emailExecutor ?? <span className="text-slate-500 italic">—</span>} />
+        <MetaRow label="Proprietário (ID)" value={entry.usuarioProprietarioId ?? <span className="text-slate-500 italic">—</span>} />
+        <MetaRow label="Proprietário (email)" value={entry.emailProprietario ?? <span className="text-slate-500 italic">—</span>} />
         <MetaRow label="Tabela" value={<span className="font-mono">{entry.tabelaNome}</span>} />
         <MetaRow label="Data/Hora" value={new Date(entry.dataHora).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'medium' })} />
       </div>
@@ -274,6 +278,9 @@ export default function AdminLogs() {
                     <span className="text-slate-600 text-[10px] tabular-nums">#{entry.id}</span>
                   </div>
                   <p className="text-white text-xs font-bold font-mono truncate">{entry.tabelaNome}</p>
+                  {entry.emailExecutor && (
+                    <p className="text-slate-500 text-[10px] truncate">{entry.emailExecutor}</p>
+                  )}
                   <div className="flex items-center justify-between mt-1">
                     <span className="text-slate-500 text-[10px]">Reg. {entry.idRegistroAfetado}</span>
                     <span className="text-slate-600 text-[10px]">
